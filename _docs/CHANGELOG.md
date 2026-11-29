@@ -348,3 +348,4 @@
 
 - **docs**: 저절로 읽히는 문서를 파일마다 200줄 이하로 줄였다(Bumm님 지시, R-37). `app.md` 670줄 → 69줄, 파일별 내용은 `paths:` 규칙 파일 5개로, 사고 경위는 `_docs/archive/app-rules-history.md`로 옮겼다. 판정표는 `_docs/slim/판정표.md`. 코드 변경 · 배포 없음.
 - **docs**: 위 문서 정리를 «빈틈 0» 기준(R-38)으로 다시 했다 — 줄여 쓴 절은 원문을 되돌리거나 문장 그대로 옮겼고, app.md에 파일별 규칙 목차를 넣었다.
+- **docs**: 전수 시험에서 나온 «옮긴 규칙이 안 읽히는» 3건을 고쳤다 — `sound.md` 경로에 `tests/responsive.spec.js`, CI 흔들림 항목을 `deploy-ci.md`에도, «배경작업» 절은 새 규칙 파일 `work-record.md`로 원문 그대로.

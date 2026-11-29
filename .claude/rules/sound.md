@@ -1,6 +1,7 @@
 ---
 paths:
   - "src/player/**"
+  - "tests/responsive.spec.js"
   - "src/components/Player*"
   - "src/components/Transport.tsx"
   - "src/components/Controls.css"

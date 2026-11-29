@@ -92,6 +92,7 @@ OG 이미지 대조 등)이 전부 세션 자신의 브라우저로 된다 — �
 | 화면 문구, 폰트, CSP, `index.html`, `firebase.json`, 검사 스크립트 | `.claude/rules/fonts-csp.md` |
 | `tests/`, `playwright.config.js` | `.claude/rules/tests.md` |
 | `.github/workflows/`, `firebase.json`, `scripts/`, `package.json` | `.claude/rules/deploy-ci.md` (CI · 배포 · 링크 검사) |
+| `.github/workflows/`, `.githooks/`, `scripts/`, `src/data/apps.ts` | `.claude/rules/work-record.md` (점검 기록 · 태그 · push · 대비용 주소) |
 
 ## 자주 틀리는 것
 
@@ -132,4 +133,4 @@ OG 이미지 대조 등)이 전부 세션 자신의 브라우저로 된다 — �
 
 - **지금 할 일**: 없음 — 실운영 모드라 지시가 올 때만 일한다(2026-10-10 종합감사 10/10, 다음 정기감사 2026-12-31).
   아래 «진행 상황»은 지난 점검 기록이다. 지시 없이 문서·코드 점검을 다시 돌리지 않는다.
-- 지난 점검 기록(진행 상황) 원문: `_docs/archive/app-rules-history.md`.
+- 지난 점검 기록(진행 상황) 원문: `.claude/rules/work-record.md`.

@@ -9,6 +9,7 @@
 - `fonts-csp.md` — 화면 문구, 폰트, CSP(`firebase.json` · `index.html`), 인라인 · 폰트 검사 스크립트를 고칠 때.
 - `tests.md` — `tests/`, `playwright.config.js`를 고칠 때.
 - `deploy-ci.md` — `.github/workflows/`, `firebase.json`, `scripts/`, `package.json`을 고칠 때.
+- `work-record.md` — `.github/workflows/`, `.githooks/`, `scripts/`, `src/data/apps.ts`를 고칠 때(점검 기록 · 태그 · push · 대비용 주소).
 
 🔴 모든 말은 한국어로만 쓴다 — 답 · 중간 설명 · 보고 전부(코드 · 명령어 · 파일 이름 · 원문 인용만 원래 표기, Bumm님 2026-11-14, 헌법 제0조).
 
