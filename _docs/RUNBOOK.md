@@ -141,7 +141,7 @@
 - **언제**: 6개 앱 중 하나의 URL이 바뀔 때
 - **시작 전에 읽을 규칙**: `RULES.md` R-10 · R-29
 - **순서**
-  1. 해당 앱 세션(팀장 경유)에 새 오리진에서 기능이 실제로 되는지 확인을 받는다 → **확인**: 확인 답이 옴(200과 본문 문자열만으로는 백엔드 장애를 못 잡는다)
+  1. 해당 앱 세션(팀장 경유)에 새 오리진에서 기능이 실제로 되는지 확인을 받는다 → **확인**: 확인 답이 옴(200과 본문 문자열만으로는 백엔드 장애를 못 잡는다. 포털이 다른 앱의 내부 동작을 직접 검사하는 것은 범위를 넘으므로 검사 대신 이 확인을 절차로 둔다)
   2. 여섯 곳을 같이 고친다: `src/data/apps.ts` · `tests/locked-geometry.spec.js` · `tests/portal.spec.js` · `.github/workflows/link-healthcheck.yml` · `firebase.json`(리다이렉트 목적지) · `CLAUDE.md` 표 → **확인**: 옛 주소로 저장소 전체 검색(`web.app` · `github.io` 포함)하면 0건
   3. §2 → §3(또는 §4) → §5 → **확인**: 새 주소가 200이고 기대 문자열이 본문에 있음
   4. 다음 날 `link-healthcheck.yml`이 초록인지 `gh run list --workflow link-healthcheck.yml --limit 3`로 본다
