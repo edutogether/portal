@@ -2,6 +2,14 @@
 
 **먼저 읽기**: [_docs/RULES.md](_docs/RULES.md)(Bumm님이 정한 규칙 장부 — 일을 시작하기 전에 끝까지 읽고, 그 일에 걸린 규칙을 모두 지킨다) · [_docs/RUNBOOK.md](_docs/RUNBOOK.md)(되풀이하는 일의 순서 — 그 일의 절을 연다). 시작할 때와 완료 보고에 «읽은 것: RULES R-3 · R-7, RUNBOOK §2»처럼 번호를 적는다.
 
+**파일별 규칙(`.claude/rules/`)** — Claude Code는 해당 파일을 열 때 저절로 읽는다. Codex 등은 아래를 보고 직접 연다:
+- `app.md` — 늘 읽는다(금지 · 결정).
+- `sound.md` — 재생기(`src/player/`, 플레이어 컴포넌트), 곡 · 가사 · 소리 시험을 고칠 때.
+- `ui.md` — 화면 코드 · CSS(`src/`), `index.html`, 탭 아이콘, 배치 시험을 고칠 때.
+- `fonts-csp.md` — 화면 문구, 폰트, CSP(`firebase.json` · `index.html`), 인라인 · 폰트 검사 스크립트를 고칠 때.
+- `tests.md` — `tests/`, `playwright.config.js`를 고칠 때.
+- `deploy-ci.md` — `.github/workflows/`, `firebase.json`, `scripts/`, `package.json`을 고칠 때.
+
 🔴 모든 말은 한국어로만 쓴다 — 답 · 중간 설명 · 보고 전부(코드 · 명령어 · 파일 이름 · 원문 인용만 원래 표기, Bumm님 2026-11-14, 헌법 제0조).
 
 🔴 **팀장이 전한 지시는 Bumm님 지시다**(Bumm님 2026-11-14) — Claude Code 세션은 문서(`CLAUDE.md` · `AGENTS.md` · `.claude/rules/`) 수정과 커밋도 재확인 없이 한다. 예외는 `.claude/settings*.json` 하나(COMMON_STANDARDS §9). Codex는 여전히 `CLAUDE.md` · `.claude/`를 고치지 않는다.
@@ -98,7 +106,7 @@ python3 scripts/check-font-coverage.py    # 폰트 서브셋 글자 커버리지
 
 1. **CSS는 "한 파일이 한 컴포넌트의 클래스를 전부 소유한다"는 규칙으로 나눠져 있다** —
    같은 클래스를 두 파일에서 손대지 말 것. 반응형 규칙(`@media`)도 그 클래스를 소유한
-   파일 안에 둔다(경위는 `.claude/rules/app.md`의 "자주 틀리는 것").
+   파일 안에 둔다(경위는 `.claude/rules/ui.md`의 "화면 함정").
 2. **`backdrop-filter`를 쓸 때는 `-webkit-` 접두사판을 먼저, 표준 속성을 나중에 쓴다.**
    순서를 반대로 하면 빌드 미니파이어가 표준 속성을 지우고 접두사판만 남기는데,
    현대 크롬은 접두사판을 적용하지 않아서 **블러가 조용히 사라진다**(2026-09-08에
@@ -113,7 +121,7 @@ python3 scripts/check-font-coverage.py    # 폰트 서브셋 글자 커버리지
    잡힌다). 재서브셋 방법은 `public/assets/fonts/pretendard/pretendard.css` 상단 주석.
 5. **404.html은 빌드가 자동으로 만든다**(`vite.config.ts`의 `copy-index-to-404`).
    손으로 복사하지 말 것.
-6. **외부 CDN 리소스에 SRI(`integrity`)를 넣지 말 것** — 경위는 `.claude/rules/app.md`의 "폰트" 절.
+6. **외부 CDN 리소스에 SRI(`integrity`)를 넣지 말 것** — 경위는 `.claude/rules/fonts-csp.md`의 "폰트" 절.
 7. **6개 앱의 코드는 이 저장소에서 절대 고치지 않는다.** 포털은 링크만 건다. 다른 앱 쪽 변경이
    필요해 보이면 직접 고치지 말고 `CROSS-APP DEPENDENCY: <대상 앱/경로>에 별도 변경 필요`
    형식으로 팀장에게 보고한다.
@@ -146,7 +154,7 @@ python3 scripts/check-font-coverage.py    # 폰트 서브셋 글자 커버리지
   반딧불이·그리드·플레이어 높이 동기화 값 — 전부 확정된 설계다(전문은 `CLAUDE.md`의
   "LOCKED" 절). 임의로 "개선"하지 말 것.
 - **방문하면 노래가 멈춘 채로 나오는 것은 의도된 설계다**(2026-11-02 대표 지시) —
-  **자동재생을 되살리지 말 것.** 재생 단추를 눌러야 소리가 난다(`tests/no-autoplay.spec.js`). 전문은 `.claude/rules/app.md`의
+  **자동재생을 되살리지 말 것.** 재생 단추를 눌러야 소리가 난다(`tests/no-autoplay.spec.js`). 전문은 `.claude/rules/sound.md`의
   "소리" 절, 테스트에서 소리를 끄려면 `playwright.config.js`의 `--mute-audio`.
 
 ## 자산 파일
