@@ -54,7 +54,7 @@ jobs:
         # deploy.yml과 같은 이유로 --with-deps를 뗐다(2026-09-10) — apt는 시스템
         # 라이브러리에만 쓰이는데 ubuntu-latest에는 이미 대부분 있고, 브라우저
         # 바이너리는 Playwright 자체 CDN에서 HTTPS로 받는다. 자세한 경위는
-        # .claude/rules/app.md 참고.
+        # .claude/rules/deploy-ci.md · _docs/archive/app-rules-history.md 참고.
         run: npx playwright install chromium
       - name: 테스트 실행
         run: npm test
