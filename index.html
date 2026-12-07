@@ -31,6 +31,11 @@
      CLAUDE.md에 기록됨). 사이트가 실제 쓰는 5개 굵기(400/600/700/800/900)만
      받아뒀다(전체 변수폰트가 아님). -->
 <link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css" />
+<!-- 로딩 화면이 쓰는 그림과 글꼴은 스크립트를 기다리지 않고 먼저 받는다(2026-12-07). -->
+<link rel="preload" href="/assets/gyo-mark-wh.webp" as="image" />
+<link rel="preload" href="/assets/bg-main.webp" as="image" />
+<link rel="preload" href="/assets/fonts/pretendard/Pretendard-Black.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/pretendard/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 <!-- body의 빈 touchstart 리스너(src/main.tsx)는 장식이 아니라 필수: iOS Safari는
      document/body에 touchstart 리스너가 하나도 없으면 :active 의사클래스를 아예

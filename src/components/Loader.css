@@ -3,39 +3,56 @@
 #loader {
   position: fixed; inset: 0; z-index: 60; /* .player-mobile(z-index:50)보다 위여야
     로딩 화면이 하단 플레이어 바를 완전히 가린다 */
-  /* 마지막 레이어의 불투명 단색이 핵심이다: 그라디언트(최대 알파 .62)와 배경
-     이미지만 있으면 이미지가 아직 로드/디코딩되지 않은 첫 프레임에 뒤의 메인
-     화면이 비쳐 보인다(2026-09-03 실사용 중 발견). */
-  /* --loader-bg는 Loader.tsx가 넘긴다 — 준비 판정도 같은 값을 기다리므로
-     경로가 두 곳으로 갈라지지 않는다. */
-  background: linear-gradient(rgba(11, 14, 31, 0.5), rgba(11, 14, 31, 0.62)),
-    var(--loader-bg) center/cover no-repeat,
-    #0b0e1f;
+  /* 불투명 단색이 핵심이다: 배경 그림(::before)이 아직 안 왔을 때 뒤의 메인 화면이
+     비쳐 보이면 안 된다(2026-09-03 실사용 중 발견). */
+  background: #0b0e1f;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: max(26px, calc(26 * var(--u)));
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  /* 사라질 때는 글자(.loader-body, 0.2s)가 먼저 없어지고 그다음 덮개가 걷힌다 —
+     함께 흐려지면 로딩 제목과 본 화면 제목이 겹쳐 보인다. */
+  transition: opacity 0.35s ease 0.2s, visibility 0s linear 0.55s;
 }
+/* 배경 그림은 도착한 뒤 서서히 나타난다. --loader-bg는 Loader.tsx가 넘긴다 — 준비 판정도
+   같은 값을 기다리므로 경로가 두 곳으로 갈라지지 않는다. */
+#loader::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(11, 14, 31, 0.5), rgba(11, 14, 31, 0.62)),
+    var(--loader-bg) center/cover no-repeat;
+  opacity: 0; transition: opacity 0.6s ease;
+}
+#loader.bg-ready::before { opacity: 1; }
+
+#loader .loader-body {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  gap: max(26px, calc(26 * var(--u)));
+  opacity: 0; transition: opacity 0.2s ease;
+}
+#loader.ready .loader-body { opacity: 1; }
+
 #loader.done { opacity: 0; visibility: hidden; }
+#loader.done .loader-body { opacity: 0; }
 
 #loader .logo {
   font-size: clamp(40px, 7vw, max(78px, calc(78 * var(--t)))); font-weight: 900; letter-spacing: 0.04em; color: #fff;
   text-shadow: 0 0 20px rgba(123, 92, 255, 0.8), 0 0 48px rgba(53, 184, 255, 0.55);
-  animation: flicker 1.6s ease-in-out infinite;
 }
 #loader .mark {
   width: clamp(112px, 18vw, max(192px, calc(192 * var(--u)))); height: auto;
   filter: drop-shadow(0 0 20px rgba(123, 92, 255, 0.8)) drop-shadow(0 0 48px rgba(53, 184, 255, 0.55));
-  animation: flicker 1.6s ease-in-out infinite;
 }
+#loader.ready .logo, #loader.ready .mark { animation: flicker 1.6s ease-in-out infinite; }
 #loader .coin { font-size: max(16px, calc(16 * var(--t))); letter-spacing: 0.02em; color: var(--muted); }
 
 @keyframes flicker { 0%, 100% { opacity: 1; } 48% { opacity: 1; } 50% { opacity: 0.72; } 52% { opacity: 1; } }
 
 .bar { width: min(max(340px, calc(340 * var(--u))), 70vw); height: max(16px, calc(16 * var(--u))); border-radius: 999px;
   background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden; }
-.bar > i { display: block; height: 100%; width: 0;
+/* 폭(width)을 늘리지 않고 밀어 넣는다 — 폭 애니메이션은 프레임마다 배치를 다시 계산해
+   끝에서 화소 단위로 툭툭 끊긴다. */
+.bar > i { display: block; height: 100%; width: 100%; border-radius: inherit;
   background: linear-gradient(90deg, var(--neon-a), var(--neon-b));
   box-shadow: 0 0 14px rgba(53, 184, 255, 0.7);
-  animation: fill 2.1s cubic-bezier(0.5, 0.05, 0.2, 1) forwards; }
+  transform: translateX(-100%); }
+#loader.ready .bar > i { animation: fill var(--loader-min) cubic-bezier(0.4, 0.2, 0.6, 0.8) forwards; }
 
-@keyframes fill { to { width: 100%; } }
+@keyframes fill { to { transform: translateX(0); } }

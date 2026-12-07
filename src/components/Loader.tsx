@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Loader.css";
 
 // 로딩 화면은 **화면이 실제로 준비돼야** 사라진다. 연출 시간만 보고 숨기면 느린
@@ -18,12 +18,17 @@ import "./Loader.css";
 // 주기가 바뀌면 이 하한도 같이 바뀌어야 한다). 이 로더의 유일한 반복
 // 애니메이션은 Loader.css의 `flicker`(로고·마크, 1.6s/바퀴, infinite) —
 // `.bar > i`의 `fill`은 한 번만 채우고 끝나는 애니메이션이라 "바퀴"가 없다.
-// 두 바퀴 = 3200ms. 예전 값(2100ms, 진행 바의 fill 지속시간과 맞춘 것)은
-// 1.3바퀴에서 끊길 수 있었다.
+// 두 바퀴 = 3200ms. 두 애니메이션과 이 하한은 글자가 화면에 나타난 때부터 잰다.
+// 진행 바도 같은 시간 동안 찬다 — 먼저 끝나면 멈춰 서 있는 것처럼 보인다(2026-12-07).
 const FLICKER_CYCLE_MS = 1600;
 const MIN_LOOPS = 2;
 const MIN_SHOW_MS = FLICKER_CYCLE_MS * MIN_LOOPS;
 const SAFETY_MS = 8000;
+// 글자 · 마크는 글꼴과 그림이 온 뒤 한 번에 보인다. 먼저 보이면 늦게 온 그림이 아래를
+// 밀고 글꼴 교체로 크기가 바뀐다(2026-12-07 «덜컹»). 영영 안 오면 이 시간에 그냥 보인다.
+const CONTENT_WAIT_MS = 2500;
+const TITLE = "같교오락실";
+const MESSAGE = "같교오락실의 포털을 불러오는 중입니다 ...";
 
 // 로더 배경 이미지 경로의 유일한 출처. 여기서 CSS 변수로 넘겨 Loader.css가 쓰고,
 // 아래 준비 판정도 같은 값을 기다린다 — 두 곳에 따로 적어두면 한쪽만 바뀐다.
@@ -47,19 +52,44 @@ function loadImage(src: string): Promise<void> {
 }
 
 export function Loader() {
+  const markRef = useRef<HTMLImageElement>(null);
+  const [contentReady, setContentReady] = useState(false);
+  const [bgReady, setBgReady] = useState(false);
   const [minDone, setMinDone] = useState(false);
   const [assetsReady, setAssetsReady] = useState(false);
   const [forceHide, setForceHide] = useState(false);
 
   useEffect(() => {
-    const minTimer = window.setTimeout(() => setMinDone(true), MIN_SHOW_MS);
     // 어떤 자산이 영영 안 오는 경우를 대비한 안전장치.
     const safety = window.setTimeout(() => setForceHide(true), SAFETY_MS);
+    return () => clearTimeout(safety);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const show = () => {
+      if (!cancelled) setContentReady(true);
+    };
+    const limit = window.setTimeout(show, CONTENT_WAIT_MS);
+    void Promise.allSettled([
+      document.fonts.load("900 1em Pretendard", TITLE),
+      document.fonts.load("400 1em Pretendard", MESSAGE),
+      whenSettled(markRef.current!),
+    ]).then(show);
+    void loadImage(LOADER_BG).then(() => {
+      if (!cancelled) setBgReady(true);
+    });
     return () => {
-      clearTimeout(minTimer);
-      clearTimeout(safety);
+      cancelled = true;
+      clearTimeout(limit);
     };
   }, []);
+
+  useEffect(() => {
+    if (!contentReady) return;
+    const minTimer = window.setTimeout(() => setMinDone(true), MIN_SHOW_MS);
+    return () => clearTimeout(minTimer);
+  }, [contentReady]);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,17 +107,21 @@ export function Loader() {
   }, []);
 
   const done = forceHide || (minDone && assetsReady);
+  const className = [contentReady && "ready", bgReady && "bg-ready", done && "done"].filter(Boolean).join(" ");
 
   return (
     <div
       id="loader"
-      className={done ? "done" : undefined}
-      style={{ "--loader-bg": `url("${LOADER_BG}")` } as React.CSSProperties}
+      className={className || undefined}
+      style={{ "--loader-bg": `url("${LOADER_BG}")`, "--loader-min": `${MIN_SHOW_MS}ms` } as React.CSSProperties}
     >
-      <img className="mark" src="/assets/gyo-mark-wh.webp" alt="같이교육" />
-      <div className="logo">같교오락실</div>
-      <div className="bar" aria-hidden="true"><i /></div>
-      <div className="coin">같교오락실의 포털을 불러오는 중입니다 ...</div>
+      <div className="loader-body">
+        {/* width · height는 그림의 원래 크기다 — 그림이 오기 전에도 자리를 비율대로 잡는다. */}
+        <img ref={markRef} className="mark" src="/assets/gyo-mark-wh.webp" alt="같이교육" width={505} height={480} />
+        <div className="logo">{TITLE}</div>
+        <div className="bar" aria-hidden="true"><i /></div>
+        <div className="coin">{MESSAGE}</div>
+      </div>
     </div>
   );
 }
