@@ -164,7 +164,7 @@
 - **언제**: 분기 말(3 · 6 · 9 · 12월 말, 다음 2026-12-31)에 종합감사, 매달 예산 알림 확인
 - **시작 전에 읽을 규칙**: `RULES.md` R-33
 - **순서**
-  1. 마지막 감사 이후 변화량: `git rev-list --count portal-freeze-20261207-audited-100..main` → **확인**: 숫자(0이면 바뀐 것이 없다)
+  1. 마지막 감사 이후 변화량: `git rev-list --count portal-freeze-20261207b-audited-100..main` → **확인**: 숫자(0이면 바뀐 것이 없다)
   2. 종합감사는 팀장 지시가 있을 때만 `D:\Projects\COMMON_STANDARDS.md` §4~§7 원문대로 한다
   3. 매달 1일 Blaze 예산 알림 점검은 팀장의 예약 작업이 한다. 콘솔 전용이라 Bumm님 계정이 필요하다 → **확인**: 팀장 보고
   4. 매일 08:53 KST `link-healthcheck.yml`(6개 앱 응답 · OG 이미지 · 주소 리다이렉트)이 초록인지는 `gh run list --workflow link-healthcheck.yml --limit 3`
