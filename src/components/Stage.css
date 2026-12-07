@@ -31,6 +31,7 @@ main {
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
   grid-auto-flow: column;
+  position: relative;
 }
 
 /* 하단 고정 플레이어로 전환되는 폭. 데스크탑의 column-flow가 새지 않도록

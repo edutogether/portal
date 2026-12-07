@@ -30,6 +30,11 @@ test('LOCKED — 데스크탑 카드 순서·그리드·이음매·반딧불이'
   // 열을 2개로 줄여도 암묵 트랙이 생겨 계산값이 여전히 항목 3개("0px 0px 688px")로
   // 나온다. 실제로 열을 2개로 바꿔놓고 확인해보니 그 방식은 배치가 깨졌는데도 통과했다.
   // 그래서 선언이 아니라 **카드가 실제로 놓인 자리**를 본다.
+  // 맨 오른쪽 세로줄은 접힌 채 시작한다(R-45) — 편 뒤에 자리를 잰다.
+  await page.locator('main .fold-bar').click();
+  await expect(page.locator('main .app').last()).toHaveCSS('transform', 'none');
+  await page.mouse.move(0, 0);
+
   const layout = await page.locator('main .app').evaluateAll((els) =>
     els.map((el) => {
       const b = el.getBoundingClientRect();
