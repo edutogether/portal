@@ -27,7 +27,7 @@
 | R-9 | 2026-11-19 | 의존성 · CI | Node · 패키지 · 고정 액션은 안정된 최신판만 쓰고 지난 판은 남기지 않는다. 못 올리는 것은 이유와 함께 팀장에게 보고한다(지금 보류: typescript 7 — typescript-eslint가 6.1 미만만 허용). | «안정된 최신판으로 앱이든 웹이든 로컬이든 올리고 지난 판은 지운다» · «앱도 컴퓨터도 최신 버전만 보관하고, 겹치는 이전 버전은 보관하지 않는다» | `npm outdated` · `.github/workflows` 의 `node-version` 확인 | 유효 |
 | R-10 | 2026-10-10 | 앱 코드 경계 | 6개 앱의 코드는 이 저장소에서 고치지 않는다. 포털은 링크만 건다. 다른 앱 변경이 필요하면 `CROSS-APP DEPENDENCY: <대상>` 형식으로 팀장에게 보고한다. | «앱 폴더는 그 앱 세션 하나만 연다» (헌법 §1) · 출처: CLAUDE.md LOCKED | 직접 열어 확인 | 유효 |
 | R-11 | 2026-08-26 | 카드 링크 | 앱 링크는 전부 새 탭(`target="_blank" rel="noopener noreferrer"`). 앱에 «포털로 돌아가기» 단추를 넣지 않는다. | 출처: CLAUDE.md LOCKED | `portal` (6개 카드 새 탭 연결) | 유효 |
-| R-12 | 2026-08-26 | 카드 순서 | 카드 DOM 순서는 Poster Studio → Voice Cinema → QUIZ TOGETHER → CLASSCADE → AI Ways Incheon → Be a Googler. | 출처: CLAUDE.md LOCKED(2026-08-26 대표 지정) | `locked` | 유효 |
+| R-12 | 2026-08-26 | 카드 순서 | 카드 DOM 순서는 Poster Studio → Voice Cinema → QUIZ TOGETHER → CLASSCADE → AI Ways Incheon → Be a Googler. | 출처: CLAUDE.md LOCKED(2026-08-26 대표 지정) | `locked` | 대체됨 → R-43 |
 | R-13 | 2026-08-26 | 카드 번호 뱃지 | 번호 뱃지(①~⑥)는 되살리지 않는다. | 출처: CLAUDE.md LOCKED(대표가 제거) | `locked` | 유효 |
 | R-14 | 2026-08-26 | 그리드 | >1180px는 3열x2행 열 우선, ≤1180px 2열, ≤560px 1열. 좁은 구간은 `grid-auto-flow: row`로 되돌린다. | 출처: CLAUDE.md LOCKED | `locked` · `responsive` | 유효 |
 | R-15 | 2026-08-26 | 플레이어 높이 | 플레이어 높이는 카드 그리드 «위쪽 2행»(`SYNC_ROWS = 2`)에 맞춘다. 그리드 전체 높이로 단순화하지 않는다. | 출처: CLAUDE.md LOCKED | `locked` | 유효 |
@@ -58,5 +58,7 @@
 | R-40 | 2026-12-07 | 로딩 화면 | 로딩 화면이 깜빡거리지 않아야 한다(R-39 배포 뒤 지적 — 원인을 먼저 확정하고, 배포는 승인 뒤). | «포탈 근데 지금도 덜컹거림은 없는데 깜빡깜빡 거린다니까 그거 왜인지 봐봐» (팀장 창) | `tests/loader.spec.js` (로딩 중 불투명도 · 빈 덮개 시간) | 유효 |
 | R-41 | 2026-12-07 | 로딩 화면 | 네온의 두 번 깜빡임을 없애고 빛은 그대로 둔다. 최소 표시 3200ms는 유지한다. 전환은 글자 · 덮개를 동시에 사라지게 한다(R-39의 «의도한 네온 깜빡임은 별개»를 대체). | «추천대로 고쳐» (팀장 창) | `tests/loader.spec.js` · `portal` (최소 3200ms) | 유효 |
 | R-42 | 2026-12-07 | 마감 | Portal은 마감한다 — 종합감사 · 동결 태그 · 릴리스로 닫고, 이후에는 지시가 있을 때만 고친다. | «에듀투게더 포탈은 완벽해 이제 마감» (팀장 창) | 직접 열어 확인 | 유효 |
+| R-43 | 2026-12-07 | 카드 순서 | 데스크탑 윗줄 AI Ways Incheon · Poster Studio · CLASSCADE, 아랫줄 Voice Cinema · QUIZ TOGETHER · Be a Googler. DOM 순서는 AI Ways Incheon → Voice Cinema → Poster Studio → QUIZ TOGETHER → CLASSCADE → Be a Googler. | «앱 위치를 위엣줄은 ai ways incheon poster studio classcade / 아랫줄은 voice cinema quiz together be a googler 로 하자» | `locked` · `portal` | 유효 |
+| R-44 | 2026-12-07 | 저장소 공개 | Portal 저장소는 지금은 공개로 둔다(COMMON_STANDARDS §24 «완성 후 비공개»에 대한 지금 시점의 결정). | «가) 지금은 공개 유지» | 직접 열어 확인 | 유효 |
 
 > 2026-11-29부터 위 «원문» 칸과 머리말이 말하는 app.md의 절은 이렇게 옮겨졌다: 반딧불이 · 파비콘 · 로딩 화면 → `.claude/rules/ui.md`, 소리 · 음원 → `sound.md`, 폰트 · CSP → `fonts-csp.md`, 사고의 사연 → `_docs/archive/app-rules-history.md`.

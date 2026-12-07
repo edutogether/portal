@@ -360,3 +360,4 @@
 - **docs**: 없어진 코드를 가리키던 설명(소리 규칙 · 시험 주석)과 README의 링크 검사 시각 설명을 실제에 맞췄다.
 - **마감 (2026-12-07)**: 10/31 동결 뒤의 변경을 종합감사해 10/10. 동결 태그 `portal-freeze-20261207-audited-100`. 이후에는 지시가 있을 때만 고친다.
 - **docs**: 문서 2건 정정 — 예산 알림 금액을 콘솔 값(₩10,000, 50 · 90 · 100%)으로 고치고, 문서 덜어내기 판정표를 지금 트리에 맞췄다. 동결 태그 `portal-freeze-20261207b-audited-100`.
+- **feat**: 카드 위치 변경(지시 Bumm 12/7, R-43) — 윗줄 AI Ways Incheon · Poster Studio · CLASSCADE, 아랫줄 Voice Cinema · QUIZ TOGETHER · Be a Googler.

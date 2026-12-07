@@ -1,5 +1,5 @@
 // 카드 6개. **배열 순서가 곧 화면 배치다** — 데스크탑은 3열x2행 열 우선 채우기라
-// 윗줄 Poster/Quiz/AI Ways, 아랫줄 Voice/CLASSCADE/Googler가 된다(2026-08-26 대표
+// 윗줄 AI Ways/Poster/CLASSCADE, 아랫줄 Voice/Quiz/Googler가 된다(2026-12-07 대표
 // 지정). 순서를 바꾸면 배치가 바뀌므로 임의로 정렬하지 말 것.
 //
 // short는 모바일 전용 축약 문구다. 설명이 모바일 폭에서 3줄로 넘어가던 카드에만
@@ -20,13 +20,13 @@ export interface AppLink {
 
 export const APPS: AppLink[] = [
   {
-    name: "Poster Studio",
-    href: "https://poster.edutogether.kr",
-    thumb: "/assets/poster-studio.webp",
-    alt: "Poster Studio 미리보기",
-    hook: "사진 한 장이면 나도 영화 주인공 !",
-    full: "AI가 뚝딱 만들어주는 나만의 특별한 영화 포스터를 지금 만나보세요 🎬✨",
-    short: "AI가 만들어주는 나만의 영화 포스터를 만나보세요 🎬✨",
+    name: "AI Ways Incheon",
+    href: "https://incheon.edutogether.kr",
+    thumb: "/assets/incheon.webp",
+    alt: "AI Ways Incheon 미리보기",
+    hook: "3초 안에 분리배출 척척 !",
+    full: "AI와 데이터로 우리 학교의 자원순환 현황을 확인하고 실천까지 이어가요 ♻️🤖",
+    short: "AI와 데이터로 자원순환 현황을 확인하고 실천해요 ♻️🤖",
   },
   {
     name: "Voice Cinema",
@@ -36,6 +36,15 @@ export const APPS: AppLink[] = [
     hook: "내가 배우가 되는 시간 !",
     full: "무성영화에 내 목소리를 더빙해서 나만의 영화를 완성해봐요 🎬🎤",
     short: "무성영화에 내 목소리를 더빙해서 영화를 완성해봐요 🎬🎤",
+  },
+  {
+    name: "Poster Studio",
+    href: "https://poster.edutogether.kr",
+    thumb: "/assets/poster-studio.webp",
+    alt: "Poster Studio 미리보기",
+    hook: "사진 한 장이면 나도 영화 주인공 !",
+    full: "AI가 뚝딱 만들어주는 나만의 특별한 영화 포스터를 지금 만나보세요 🎬✨",
+    short: "AI가 만들어주는 나만의 영화 포스터를 만나보세요 🎬✨",
   },
   {
     name: "QUIZ TOGETHER",
@@ -54,15 +63,6 @@ export const APPS: AppLink[] = [
     hook: "나는 어떤 교사일까 ?",
     full: "교실 속 나만의 교사 MBTI를 찾고, 나에게 어울리는 놀이를 추천받아요 🍎🎯",
     short: "교사 MBTI를 찾고, 어울리는 놀이를 추천받아요 🍎🎯",
-  },
-  {
-    name: "AI Ways Incheon",
-    href: "https://incheon.edutogether.kr",
-    thumb: "/assets/incheon.webp",
-    alt: "AI Ways Incheon 미리보기",
-    hook: "3초 안에 분리배출 척척 !",
-    full: "AI와 데이터로 우리 학교의 자원순환 현황을 확인하고 실천까지 이어가요 ♻️🤖",
-    short: "AI와 데이터로 자원순환 현황을 확인하고 실천해요 ♻️🤖",
   },
   {
     name: "Be a Googler",
