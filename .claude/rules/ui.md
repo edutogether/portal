@@ -73,5 +73,5 @@ paths:
 
 ## 로딩 화면 (원문 그대로)
 
-- `MIN_SHOW_MS`를 반복 애니메이션(`flicker`, 1.6s/바퀴) 두 바퀴(3200ms)로 명시적으로 계산해 올렸다(기존 2100ms는 진행 바 fill 지속시간과 맞춘 값이라 1.3바퀴에서 끊길 수 있었음).
-- **로딩 화면이 덜컹거리지 않게 지키는 것(2026-12-07, R-39)**: 글자 · 마크는 글꼴과 마크가 온 뒤 한 번에 보인다(`CONTENT_WAIT_MS` 2500ms 상한). `MIN_SHOW_MS`와 `flicker` · 진행 막대는 그때부터 잰다. 마크 `<img>`의 `width` · `height`를 지우지 않고, 막대는 `width`가 아니라 `transform`으로 움직인다. 배경은 `#loader::before`가 도착 뒤 서서히 보이고, 사라질 때는 `.loader-body`가 먼저 없어진 뒤 덮개가 걷힌다. `tests/loader.spec.js`가 지킨다.
+- `MIN_SHOW_MS`는 3200ms다(R-28). 2026-12-07 이전에는 반복 애니메이션 `flicker` 두 바퀴로 계산했으나, 깜빡임 효과를 없애면서(R-41) 시간만 남겼다.
+- **로딩 화면이 덜컹거리지 않게 지키는 것(2026-12-07, R-39)**: 글자 · 마크는 글꼴과 마크가 온 뒤 한 번에 보인다(`CONTENT_WAIT_MS` 2500ms 상한). `MIN_SHOW_MS`와 진행 막대는 그때부터 잰다. 마크 `<img>`의 `width` · `height`를 지우지 않고, 막대는 `width`가 아니라 `transform`으로 움직인다. 배경은 `#loader::before`가 도착 뒤 서서히 보이고, 사라질 때는 `.loader-body`(0.15s ease-out)와 덮개(0.4s ease-in)가 동시에 흐려지기 시작한다 — 순서대로 없애면 빈 화면이 끼어 깜빡여 보인다(R-40). 마크 · 제목의 불투명도를 흔드는 효과를 다시 넣지 않는다(R-41, 빛은 `text-shadow` · `drop-shadow`로 남긴다). `tests/loader.spec.js`가 지킨다.

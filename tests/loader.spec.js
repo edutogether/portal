@@ -136,3 +136,37 @@ test('로딩 화면 자산과 글꼴을 미리 받는다', async ({ page }) => {
     '/assets/gyo-mark-wh.webp',
   ]);
 });
+
+test('로딩 중에 마크와 제목이 어두워졌다 돌아오지 않는다 (R-40)', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#loader.ready:not(.done)').waitFor({ state: 'attached' });
+  // 프레임을 세는 방식은 느린 기계에서 짧은 꺼짐을 놓친다 — 걸린 애니메이션 자체를 본다.
+  const running = await page.evaluate(() =>
+    [...document.querySelectorAll('#loader .logo, #loader .mark')].flatMap((el) =>
+      el.getAnimations().map((a) => `${el.className}:${a.animationName ?? a.transitionProperty}`),
+    ),
+  );
+  expect(running).toEqual([]);
+});
+
+test('넘어갈 때 글자만 먼저 사라진 빈 화면이 끼지 않는다 (R-40)', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__bare = 0;
+    let last = 0;
+    const tick = (now) => {
+      const loader = document.querySelector('#loader.done');
+      const body = loader?.querySelector('.loader-body');
+      // 덮개는 거의 그대로인데 글자가 없는 상태 = 화면이 한 번 꺼진 것처럼 보인다.
+      if (body && Number(getComputedStyle(loader).opacity) > 0.97 && Number(getComputedStyle(body).opacity) < 0.1) {
+        window.__bare += last ? now - last : 0;
+      }
+      last = now;
+      window.requestAnimationFrame(tick);
+    };
+    window.requestAnimationFrame(tick);
+  });
+  await page.goto('/');
+  await page.locator('#loader.done').waitFor({ state: 'attached', timeout: 12000 });
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => window.__bare), '빈 덮개만 보인 시간(ms)').toBeLessThan(50);
+});

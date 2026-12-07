@@ -147,7 +147,7 @@ test('파비콘은 EDUTOGETHER 심볼 PNG로 고정이고 탭을 바꿔도 주�
 // `.done` 클래스가 붙는 시각을 페이지 안에서 performance.now()로 직접 재서
 // 비교한다 — 바깥에서 page.goto() 앞뒤로 재면 내비게이션 시간이 섞여
 // 실제보다 길게 나와 하한이 깨져도 통과할 수 있다.
-test('로딩 화면은 반복 애니메이션이 최소 두 바퀴(3200ms) 도는 동안 떠 있는다 (COMMON_STANDARDS §27)', async ({ page }) => {
+test('로딩 화면은 최소 3200ms 동안 떠 있는다 (COMMON_STANDARDS §27)', async ({ page }) => {
   await page.addInitScript(() => {
     window.__loaderTiming = { mountTime: null, doneTime: null };
     const record = () => {
