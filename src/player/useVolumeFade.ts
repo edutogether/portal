@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 
 const FADE_MS = 450;
+// 한 프레임이 페이드를 나아가게 하는 최대 시간. 화면 그리기가 잠깐 끊겼을 때 시계가 흐른
+// 만큼 한꺼번에 나아가면 볼륨이 툭 건너뛴다 — 끊긴 시간은 페이드에서 빼고 이어서 흐른다.
+const MAX_FRAME_MS = 50;
 
 // 볼륨을 목표값까지 부드럽게 옮긴다. 값이 툭 바뀌지 않고 흘러야 하고, 볼륨바도 같은
 // 흐름을 따라가야 해서 매 프레임 상태를 갱신한다 — 450ms 한 번뿐인 애니메이션이라
@@ -59,9 +62,14 @@ export function useVolumeFade(audioRef: RefObject<HTMLAudioElement | null>, init
 
       // prefers-reduced-motion 신호와 상관없이 늘 서서히 바뀐다(2026-11-11 Bumm님 결정).
       const from = audio.volume;
-      const start = performance.now();
+      // 시간은 첫 프레임부터 잰다. 프레임 시각은 누른 때의 performance.now()보다 이를 수
+      // 있어, 그 둘을 빼면 음수가 되어 볼륨이 거꾸로 커진다.
+      let elapsed = 0;
+      let last: number | null = null;
       const step = (now: number) => {
-        const t = Math.min((now - start) / FADE_MS, 1);
+        if (last !== null) elapsed += Math.min(now - last, MAX_FRAME_MS);
+        last = now;
+        const t = Math.min(elapsed / FADE_MS, 1);
         const eased = 1 - (1 - t) ** 3; // 끝에서 잦아들게
         apply(from + (to - from) * eased);
         frame.current = t < 1 ? requestAnimationFrame(step) : null;

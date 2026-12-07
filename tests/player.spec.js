@@ -42,18 +42,27 @@ test('음소거를 껐다 켜면 직전 볼륨으로 돌아온다 (0.5가 아니
     .toBeCloseTo(0.55, 2);
 });
 
+// 음소거를 누르고, 볼륨바가 바닥에 닿을 때까지 25ms마다 값을 모은다. 정해 둔 시간만 기다리면
+// 화면 그리기가 밀린 기계에서 페이드가 시작되기도 전에 표본이 끝난다.
+function sampleMuteFade(page) {
+  return page.evaluate(async () => {
+    const slider = document.getElementById('vol');
+    const seen = [];
+    const timer = window.setInterval(() => seen.push(Number(slider.value)), 25);
+    document.getElementById('muteBtn').click();
+    const limit = window.performance.now() + 5000;
+    while (Number(slider.value) > 0.02 && window.performance.now() < limit) {
+      await new Promise((r) => window.setTimeout(r, 25));
+    }
+    window.clearInterval(timer);
+    return seen;
+  });
+}
+
 test('볼륨 변화는 즉시 튀지 않고 중간값을 거쳐 흐른다 (볼륨바가 따라 움직인다)', async ({ page }) => {
   await page.locator('#vol').fill('0.8');
   // 페이드 도중의 슬라이더 값을 표본으로 모은다. 즉시 0으로 튀면 표본이 0과 0.8뿐이다.
-  const samples = await page.evaluate(async () => {
-    const slider = document.getElementById('vol');
-    const seen = [];
-    const timer = setInterval(() => seen.push(Number(slider.value)), 25);
-    document.getElementById('muteBtn').click();
-    await new Promise((r) => setTimeout(r, 600));
-    clearInterval(timer);
-    return seen;
-  });
+  const samples = await sampleMuteFade(page);
   const between = samples.filter((v) => v > 0.02 && v < 0.78);
   expect(between.length, `중간값이 없다 = 값이 튀었다는 뜻. 표본: ${samples.join(',')}`)
     .toBeGreaterThan(2);
@@ -65,17 +74,48 @@ for (const reducedMotion of ['reduce', 'no-preference']) {
     await page.emulateMedia({ reducedMotion });
     await page.goto('/');
     await page.locator('#vol').fill('0.8');
-    const samples = await page.evaluate(async () => {
-      const slider = document.getElementById('vol');
-      const seen = [];
-      const timer = setInterval(() => seen.push(Number(slider.value)), 25);
-      document.getElementById('muteBtn').click();
-      await new Promise((r) => setTimeout(r, 600));
-      clearInterval(timer);
-      return seen;
-    });
+    const samples = await sampleMuteFade(page);
     const between = samples.filter((v) => v > 0.02 && v < 0.78);
     expect(between.length, `중간값이 없다 = 값이 튀었다. 표본: ${samples.join(',')}`).toBeGreaterThan(2);
+  });
+}
+
+// 화면 그리기가 밀리는 기계를 흉내 낸다. 위 시험들이 부하에서 흔들린 원인이 이것이었다:
+// 페이드를 시계로만 재면, 프레임이 잠깐 끊긴 만큼 볼륨이 한 번에 건너뛴다.
+for (const [name, stall] of [
+  ['프레임이 350ms 끊겨도', { delayed: 2, skew: 0 }],
+  ['첫 프레임 시각이 누른 때보다 일러도', { delayed: 0, skew: 40 }],
+]) {
+  test(`${name} 음소거 전환은 건너뛰거나 거꾸로 가지 않는다`, async ({ page }) => {
+    await page.locator('#vol').fill('0.8');
+    const values = await page.evaluate(async ({ delayed, skew }) => {
+      const audio = document.getElementById('audio');
+      const raf = window.requestAnimationFrame.bind(window);
+      const clickedAt = window.performance.now();
+      let calls = 0;
+      window.requestAnimationFrame = (cb) => {
+        const call = ++calls;
+        const run = () => raf((now) => cb(call === 1 && skew ? clickedAt - skew : now));
+        return call === delayed ? window.setTimeout(run, 350) : run();
+      };
+      const proto = Object.getOwnPropertyDescriptor(window.HTMLMediaElement.prototype, 'volume');
+      const sets = [audio.volume];
+      Object.defineProperty(audio, 'volume', {
+        configurable: true,
+        get() { return proto.get.call(this); },
+        set(v) { sets.push(v); proto.set.call(this, v); },
+      });
+      document.getElementById('muteBtn').click();
+      const limit = window.performance.now() + 5000;
+      while (audio.volume > 0 && window.performance.now() < limit) {
+        await new Promise((r) => window.setTimeout(r, 25));
+      }
+      return sets;
+    }, stall);
+    const drops = values.slice(1).map((v, i) => values[i] - v);
+    expect(values.at(-1)).toBeCloseTo(0, 2);
+    expect(Math.max(...drops), `한 번에 건너뛴 크기. 값: ${values.join(',')}`).toBeLessThan(0.3);
+    expect(Math.min(...drops), `거꾸로 커진 크기. 값: ${values.join(',')}`).toBeGreaterThan(-0.001);
   });
 }
 
