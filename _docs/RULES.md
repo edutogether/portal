@@ -61,5 +61,6 @@
 | R-43 | 2026-12-07 | 카드 순서 | 데스크탑 윗줄 AI Ways Incheon · Poster Studio · CLASSCADE, 아랫줄 Voice Cinema · QUIZ TOGETHER · Be a Googler. DOM 순서는 AI Ways Incheon → Voice Cinema → Poster Studio → QUIZ TOGETHER → CLASSCADE → Be a Googler. | «앱 위치를 위엣줄은 ai ways incheon poster studio classcade / 아랫줄은 voice cinema quiz together be a googler 로 하자» | `locked` · `portal` | 유효 |
 | R-44 | 2026-12-07 | 저장소 공개 | Portal 저장소는 지금은 공개로 둔다(COMMON_STANDARDS §24 «완성 후 비공개»에 대한 지금 시점의 결정). | «가) 지금은 공개 유지» | 직접 열어 확인 | 유효 |
 | R-45 | 2026-12-07 | PC 카드 접기 | PC(1181px~)에서 맨 오른쪽 세로줄 두 장(CLASSCADE · Be a Googler)은 접힌 채 시작하고 반투명 바를 누르면 펴진다. 바는 시안 모양, 안의 화살표는 흰색이 아니라 반투명. 태블릿 · 폰은 여섯 장 모두. | «오른쪽 두개 pc버전에서 접어놨다가 누르면 펴지게 해줘» · 선택 «맨 오른쪽 세로줄» · «버튼만 흰색 말고 좀 투명에 어울리게 고치고 바는 그대로» | `tests/fold.spec.js` (화살표 색은 직접 열어 확인) | 유효 |
+| R-46 | 2026-12-07 | PC 카드 접기 | 접기의 첫 구현(빈 바 + 작은 화살표)은 품질이 모자란다 — 배포하지 말고 품질을 올린 시안을 먼저 보여 승인받는다. | «대충은 내가 상상한대론데 퀄리티가 넘 구려 퀄리티 업을 할수 있는 방법이 없나 ? 제대로 하는 방법» | 직접 열어 확인 | 유효 |
 
 > 2026-11-29부터 위 «원문» 칸과 머리말이 말하는 app.md의 절은 이렇게 옮겨졌다: 반딧불이 · 파비콘 · 로딩 화면 → `.claude/rules/ui.md`, 소리 · 음원 → `sound.md`, 폰트 · CSP → `fonts-csp.md`, 사고의 사연 → `_docs/archive/app-rules-history.md`.
