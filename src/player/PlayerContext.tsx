@@ -5,8 +5,7 @@ import {
 import { PLAYLIST, type Track } from "../data/playlist";
 import { useVolumeFade } from "./useVolumeFade";
 
-// 소리가 정착하는 볼륨. 시작 볼륨이고, 음소거를 해제할
-// 때도 직전 값이 없으면 여기로 돌아온다.
+// 소리가 정착하는 볼륨. 시작 볼륨이고, 음소거를 해제할 때도 직전 값이 없으면 여기로 돌아온다.
 const RESTING_VOLUME = 0.5;
 
 // 재생 상태는 여기 한 곳에만 있고, 데스크탑/모바일 플레이어가 같은 값을 구독한다.
