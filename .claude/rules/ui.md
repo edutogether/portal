@@ -36,9 +36,9 @@ paths:
   §33)로 폐기했다 — 탭에 뜰 때와 즐겨찾기에 들어갈 때 항상 같은 아이콘이어야 한다. 파비콘은
   EDUTOGETHER 로고(`D:\Archives\Work\2025 임시\Logos\Color`의 `EDUTOGETHER.png`)에서 심볼(얼굴
   모양)만 원본 화소 그대로, **여백 없이**(긴 변이 64칸을 꽉 채움 — Be a Googler의 «G»에 크기를
-  맞춘 것) 잘라낸 `public/favicon-edutogether.png`(64x64 투명 PNG) 하나를
+  맞춘 것) 잘라낸 `public/favicon-edutogether.png`(64x64 투명 PNG) 하나를(2026-12-09부터 그림은 새로 그린 마크 R-57, 가로 긴 변이 64칸을 채움)
   `index.html`의 정적 `<link rel="icon">`로 건다. 앱마다 로고가 다르다(Calendar는 검은 로고).
-  **아이콘 그림을 바꿀 때마다 주소 끝의 `?v=` 날짜도 같이 올린다**(지금 `?v=20261008`) — 주소가
+  **아이콘 그림을 바꿀 때마다 주소 끝의 `?v=` 날짜도 같이 올린다**(지금 `?v=20261209`) — 주소가
   그대로면 브라우저가 이미 받은 옛 아이콘을 한 시간 넘게 쓴다(서버 캐시 `max-age=3600`).
   `tests/portal.spec.js`가 주소 고정을 단언한다.
 
