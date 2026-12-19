@@ -152,12 +152,13 @@ jobs:
             exit 1
           fi
       - id: deployment
-        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0.11.0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EDUTOGETHER_PORTAL }}
           channelId: live
           projectId: edutogether-portal
+          firebaseToolsVersion: 16.0.1
       - name: 라이브 반영 확인
         run: |
           for i in $(seq 1 10); do

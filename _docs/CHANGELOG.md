@@ -360,3 +360,9 @@
 - **docs**: 없어진 코드를 가리키던 설명(소리 규칙 · 시험 주석)과 README의 링크 검사 시각 설명을 실제에 맞췄다.
 - **마감 (2026-12-07)**: 10/31 동결 뒤의 변경을 종합감사해 10/10. 동결 태그 `portal-freeze-20261207-audited-100`. 이후에는 지시가 있을 때만 고친다.
 - **docs**: 문서 2건 정정 — 예산 알림 금액을 콘솔 값(₩10,000, 50 · 90 · 100%)으로 고치고, 문서 덜어내기 판정표를 지금 트리에 맞췄다. 동결 태그 `portal-freeze-20261207b-audited-100`.
+
+## 2026-12-19
+
+- **chore(deps)**: 개발 도구를 안정된 최신판으로 올렸다 — `@playwright/test` 1.66.1 · `eslint` 10.17.0 · `typescript-eslint` 8.76.0 · `@types/react` 19.3.4 · `vite` 8.4.4. TypeScript는 typescript-eslint 8.76.0이 `>=4.8.4 <6.1.0`만 허용해 6.0.3 유지. 올리기 전후 화면은 네 해상도 모두 0픽셀 차이(R-115).
+- **chore(ci)**: Firebase Hosting 배포 액션을 v0.12.0(커밋 `29553fc0…`)으로 올리고 `firebaseToolsVersion: 16.0.1`을 적어 배포에 쓰이는 판을 고정했다. 배포 계정 `github-action-1332486996`에 `roles/serviceusage.serviceUsageConsumer`가 있는 것을 확인했다(R-117).
+- **test**: 스크린샷 기준선(git 제외)을 라이브와 대조해 같은 것을 확인한 뒤 네 해상도로 갱신했다(R-116).
