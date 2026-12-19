@@ -366,3 +366,4 @@
 - **chore(deps)**: 개발 도구를 안정된 최신판으로 올렸다 — `@playwright/test` 1.66.1 · `eslint` 10.17.0 · `typescript-eslint` 8.76.0 · `@types/react` 19.3.4 · `vite` 8.4.4. TypeScript는 typescript-eslint 8.76.0이 `>=4.8.4 <6.1.0`만 허용해 6.0.3 유지. 올리기 전후 화면은 네 해상도 모두 0픽셀 차이(R-115).
 - **chore(ci)**: Firebase Hosting 배포 액션을 v0.12.0(커밋 `29553fc0…`)으로 올리고 `firebaseToolsVersion: 16.0.1`을 적어 배포에 쓰이는 판을 고정했다. 배포 계정 `github-action-1332486996`에 `roles/serviceusage.serviceUsageConsumer`가 있는 것을 확인했다(R-117).
 - **test**: 스크린샷 기준선(git 제외)을 라이브와 대조해 같은 것을 확인한 뒤 네 해상도로 갱신했다(R-116).
+- **배포 (2026-12-20)**: 위 세 변경을 main에 합쳐 배포했다(PR #22, 커밋 `69ad91c`). 되돌릴 자리 태그 `portal-freeze-20261220-pre-deps`, 재채점 10/10 태그 `portal-freeze-20261220-audited-100`. firebase-tools 16.0.1 고정 첫 배포 — 403 없이 성공, 라이브 확인(첫 화면 · 앱 링크 여섯 개 · 콘솔 오류 0건). 화면 변경 없음.
