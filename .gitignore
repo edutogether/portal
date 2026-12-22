@@ -24,3 +24,10 @@ tests/**/*-snapshots/
 
 # TypeScript 증분 빌드 캐시
 tsconfig.tsbuildinfo
+
+# 시크릿 · 백업 (CONVENTIONS §7)
+*.pem
+cert/
+*.crt
+serviceAccount*.json
+_backups/
