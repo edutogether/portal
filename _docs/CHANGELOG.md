@@ -372,3 +372,4 @@
 
 - **chore(deps)**: 분기 종합감사에서 개발 도구를 올렸다 — `minimatch` 11.0.10 → 11.0.31(Dependabot 경보 7번, 개발 도구 전용) · `vite` 8.4.6 · `typescript-eslint` 8.79.0 · `@vitejs/plugin-react` 6.4.0. `npm audit` 0건. 린트 · 빌드 · 시험 65개 · 게이트 3개 통과, 네 해상도 화면은 기준선과 같음. TypeScript 7은 상류 미지원으로 계속 보류.
 - **docs**: `AGENTS.md`의 CSP 안내가 규칙 R-25와 반대로 적혀 있던 것을 고쳤고, R-43 · R-45가 라이브에 없다는 사실을 장부에 적었다.
+- **feat**: 카드 위치 변경(지시 Bumm 12/7, R-43) — 윗줄 AI Ways Incheon · Poster Studio · CLASSCADE, 아랫줄 Voice Cinema · QUIZ TOGETHER · Be a Googler. 링크 · 문구는 그대로, 접기(R-45)는 넣지 않음.

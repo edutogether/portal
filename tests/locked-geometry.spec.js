@@ -11,20 +11,20 @@ test('LOCKED — 데스크탑 카드 순서·그리드·이음매·반딧불이'
   await page.setViewportSize({ width: 1600, height: 900 });
   await settle(page);
 
-  // 1) 카드 6개, DOM 순서 고정 (2026-08-26 대표 지정)
+  // 1) 카드 6개, DOM 순서 고정 (2026-12-07 대표 지정)
   const hrefs = await page.locator('main .app').evaluateAll((els) =>
     els.map((el) => el.getAttribute('href'))
   );
   expect(hrefs).toEqual([
-    'https://poster.edutogether.kr',
+    'https://incheon.edutogether.kr',
     'https://voice.edutogether.kr',
+    'https://poster.edutogether.kr',
     'https://joo.is/같이교육퀴즈',
     'https://classcade.edutogether.kr',
-    'https://incheon.edutogether.kr',
     'https://googler.edutogether.kr',
   ]);
 
-  // 2) 데스크탑 배치: 윗줄 Poster/Quiz/AI Ways, 아랫줄 Voice/CLASSCADE/Googler.
+  // 2) 데스크탑 배치: 윗줄 AI Ways/Poster/CLASSCADE, 아랫줄 Voice/Quiz/Googler.
   //
   // 선언값(grid-template-columns)을 세는 방식은 쓰지 않는다 — grid-auto-flow:column이면
   // 열을 2개로 줄여도 암묵 트랙이 생겨 계산값이 여전히 항목 3개("0px 0px 688px")로
@@ -47,10 +47,10 @@ test('LOCKED — 데스크탑 카드 순서·그리드·이음매·반딧불이'
 
   const rowOf = (y) => layout.filter((c) => c.y === y).sort((a, b) => a.x - b.x);
   expect(rowOf(ys[0]).map((c) => c.name), '윗줄 배치').toEqual([
-    'Poster Studio', 'QUIZ TOGETHER', 'AI Ways Incheon',
+    'AI Ways Incheon', 'Poster Studio', 'CLASSCADE',
   ]);
   expect(rowOf(ys[1]).map((c) => c.name), '아랫줄 배치').toEqual([
-    'Voice Cinema', 'CLASSCADE', 'Be a Googler',
+    'Voice Cinema', 'QUIZ TOGETHER', 'Be a Googler',
   ]);
 
   // 자리 순서만 보면 배치가 무너져도 통과한다 — 열을 2개로 바꿔놓고 확인해보니
@@ -103,11 +103,11 @@ test('LOCKED — 카드 썸네일 대체 텍스트가 전환 전과 같다', asy
     els.map((el) => el.getAttribute('alt'))
   );
   expect(alts).toEqual([
-    'Poster Studio 미리보기',
+    'AI Ways Incheon 미리보기',
     'Voice Cinema 미리보기',
+    'Poster Studio 미리보기',
     '같이교육 퀴즈 미리보기',
     'CLASSCADE 미리보기',
-    'AI Ways Incheon 미리보기',
     'Be a Googler 미리보기',
   ]);
 });
@@ -145,6 +145,6 @@ test('LOCKED — 모바일에서 하단 고정 플레이어로 전환되고 1열
   const hrefs = await page.locator('main .app').evaluateAll((els) =>
     els.map((el) => el.getAttribute('href'))
   );
-  expect(hrefs[0]).toBe('https://poster.edutogether.kr');
+  expect(hrefs[0]).toBe('https://incheon.edutogether.kr');
   expect(hrefs[5]).toBe('https://googler.edutogether.kr');
 });

@@ -39,9 +39,9 @@ Bumm님께 하는 답, 중간 진행 설명, 팀장 · 다른 세션에 보내�
   남아야 앱 탭만 닫으면 선택 화면으로 돌아온다 — 이 구조 덕분에 **각 앱에 "포털로 돌아가기"
   버튼을 넣지 않아도 된다.**
 - **앱 코드는 절대 여기서 수정하지 않는다.** 포털은 링크만 건다.
-- **카드 DOM 순서**(2026-08-26 대표 지정): Poster Studio → Voice Cinema → QUIZ TOGETHER →
-  CLASSCADE → AI Ways Incheon → Be a Googler. 데스크탑 열 우선 채우기와 맞물려 화면 배치는
-  윗줄 Poster/Quiz/AI Ways, 아랫줄 Voice/CLASSCADE/Googler가 된다.
+- **카드 DOM 순서**(2026-12-07 대표 지정): AI Ways Incheon → Voice Cinema → Poster Studio →
+  QUIZ TOGETHER → CLASSCADE → Be a Googler. 데스크탑 열 우선 채우기와 맞물려 화면 배치는
+  윗줄 AI Ways/Poster/CLASSCADE, 아랫줄 Voice/Quiz/Googler가 된다.
 - **번호 뱃지(①~⑥)는 완전히 제거됨** — 되살리지 말 것.
 - **그리드**: >1180px는 3열x2행 **열 우선**(`grid-auto-flow: column`), ≤1180px 2열,
   ≤560px 1열. 좁은 두 구간은 `grid-auto-flow: row`로 명시적으로 되돌려 데스크탑 열 우선이
@@ -62,11 +62,11 @@ Bumm님께 하는 답, 중간 진행 설명, 팀장 · 다른 세션에 보내�
 
 | # | 앱 | URL |
 |---|---|---|
-| 1 | Poster Studio | `https://poster.edutogether.kr` |
+| 1 | AI Ways Incheon | `https://incheon.edutogether.kr` |
 | 2 | Voice Cinema | `https://voice.edutogether.kr` |
-| 3 | QUIZ TOGETHER | `https://joo.is/같이교육퀴즈` (Apps Script로 리다이렉트, 외부 서비스) |
-| 4 | CLASSCADE | `https://classcade.edutogether.kr` |
-| 5 | AI Ways Incheon | `https://incheon.edutogether.kr` |
+| 3 | Poster Studio | `https://poster.edutogether.kr` |
+| 4 | QUIZ TOGETHER | `https://joo.is/같이교육퀴즈` (Apps Script로 리다이렉트, 외부 서비스) |
+| 5 | CLASSCADE | `https://classcade.edutogether.kr` |
 | 6 | Be a Googler | `https://googler.edutogether.kr` |
 
 **⚠️ 앱 주소는 여섯 곳에 박혀 있다** — `src/data/apps.ts`(실제 사이트),

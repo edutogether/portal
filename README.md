@@ -15,7 +15,7 @@ npm test                  # Playwright
 npm run lint              # eslint
 ```
 
-수록 앱: Poster Studio · Voice Cinema · QUIZ TOGETHER · CLASSCADE · AI Ways Incheon ·
+수록 앱: AI Ways Incheon · Voice Cinema · Poster Studio · QUIZ TOGETHER · CLASSCADE ·
 Be a Googler. 카드를 누르면 각 앱이 새 탭으로 열린다(포털은 원래 탭에 그대로 남는다).
 
 ## 실운영 상태
