@@ -114,8 +114,8 @@ python3 scripts/check-font-coverage.py    # 폰트 서브셋 글자 커버리지
    실제로 겪음 — 스크린샷 비교로 발견).
 3. **CSP는 `script-src 'self'`다.** 인라인 `<script>`를 넣으면 브라우저가 조용히
    차단한다(콘솔 CSP 에러 외엔 증상 없음). `scripts/check-inline-script.py`가
-   산출물에 인라인 스크립트가 생기면 CI를 실패시킨다 — 지우지 말고 CSP에 해시를
-   함께 추가할 것. `style-src`의 `'unsafe-inline'`은 유지(반딧불이 인라인 CSS).
+   산출물에 인라인 스크립트가 생기면 CI를 실패시킨다 — 검사를 지우거나 CSP에 해시를
+   더해 풀지 말고 인라인 스크립트를 없앨 것(`_docs/RULES.md` R-25). `style-src`의 `'unsafe-inline'`은 유지(반딧불이 인라인 CSS).
 4. **화면에 새 문구를 추가하면 폰트 서브셋 재생성이 필요할 수 있다.** Pretendard는
    실제 쓰는 글자만 남겨 서브셋해뒀다. `check-font-coverage.py`가 잡아주며, 검사
    대상 글자는 **렌더된 DOM**에서 뽑는다(소스를 훑으면 코드 식별자까지 사용 글자로
