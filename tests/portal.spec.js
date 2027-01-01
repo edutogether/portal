@@ -8,11 +8,11 @@ import { test, expect } from '@playwright/test';
 // (2026-09-01 감사에서 발견).
 
 const EXPECTED_CARDS = [
-  { name: 'Poster Studio', href: 'https://poster.edutogether.kr' },
+  { name: 'AI Ways Incheon', href: 'https://incheon.edutogether.kr' },
   { name: 'Voice Cinema', href: 'https://voice.edutogether.kr' },
+  { name: 'Poster Studio', href: 'https://poster.edutogether.kr' },
   { name: 'QUIZ TOGETHER', href: 'https://joo.is/같이교육퀴즈' },
   { name: 'CLASSCADE', href: 'https://classcade.edutogether.kr' },
-  { name: 'AI Ways Incheon', href: 'https://incheon.edutogether.kr' },
   { name: 'Be a Googler', href: 'https://googler.edutogether.kr' },
 ];
 

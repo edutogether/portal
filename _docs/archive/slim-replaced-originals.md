@@ -93,3 +93,54 @@
 - 배포 전 게이트 수동 확인: `python3 scripts/check-inline-script.py`,
   `python3 scripts/check-font-coverage.py`(`npm test` 뒤에 실행)
 - 에뮬레이터: 해당 없음(Firestore·Functions 미사용)
+
+## 원문: CLAUDE.md — LOCKED — 핵심 설계 결정 (되돌리지 말 것)
+
+경위와 기각된 대안은 [_docs/archive/history.md](_docs/archive/history.md)에 있다.
+
+- **앱 링크는 전부 새 탭**(`target="_blank" rel="noopener noreferrer"`). 포털이 원래 탭에
+  남아야 앱 탭만 닫으면 선택 화면으로 돌아온다 — 이 구조 덕분에 **각 앱에 "포털로 돌아가기"
+  버튼을 넣지 않아도 된다.**
+- **앱 코드는 절대 여기서 수정하지 않는다.** 포털은 링크만 건다.
+- **카드 DOM 순서**(2026-08-26 대표 지정): Poster Studio → Voice Cinema → QUIZ TOGETHER →
+  CLASSCADE → AI Ways Incheon → Be a Googler. 데스크탑 열 우선 채우기와 맞물려 화면 배치는
+  윗줄 Poster/Quiz/AI Ways, 아랫줄 Voice/CLASSCADE/Googler가 된다.
+- **번호 뱃지(①~⑥)는 완전히 제거됨** — 되살리지 말 것.
+- **그리드**: >1180px는 3열x2행 **열 우선**(`grid-auto-flow: column`), ≤1180px 2열,
+  ≤560px 1열. 좁은 두 구간은 `grid-auto-flow: row`로 명시적으로 되돌려 데스크탑 열 우선이
+  새지 않게 해뒀다.
+- **플레이어 높이는 카드 그리드 "위쪽 2행"에 맞춘다**(`SYNC_ROWS = 2`). 그리드 전체 높이에
+  맞추는 방식으로 단순화하지 말 것.
+- **플레이어-그리드 이음매는 페이지 중심선과 정확히 일치**한다(`.stage`가 1fr/1fr 그리드).
+  바깥 여백이 좌우로 다른 것은 **의도된 결과**다 — 같게 맞추려고 되돌리지 말 것.
+- **방문하면 노래가 멈춘 채로 나온다**(자동재생 없음, 재생 단추를 눌러야 소리가 남 —
+  2026-11-02 대표 지시). 두 번 뒤집힌 결정이니 **자동재생을 되살리지 말 것.** 경위와 구현
+  제약은 `.claude/rules/app.md`의 "소리" 절.
+- **데스크탑(1181px~) 크기는 폭에 비례하지 않는다**(`--u`·`--t` = 1px 고정) — 다시 비례하게
+  만들지 말 것. 경위는 `.claude/rules/app.md` «자주 틀리는 것».
+
+위 항목들은 `tests/locked-geometry.spec.js`가 수치·문자열로 단언한다.
+
+## 원문: CLAUDE.md — 현재 링크 (2026-09-10 기준, 카드 DOM 순서와 동일)
+
+| # | 앱 | URL |
+|---|---|---|
+| 1 | Poster Studio | `https://poster.edutogether.kr` |
+| 2 | Voice Cinema | `https://voice.edutogether.kr` |
+| 3 | QUIZ TOGETHER | `https://joo.is/같이교육퀴즈` (Apps Script로 리다이렉트, 외부 서비스) |
+| 4 | CLASSCADE | `https://classcade.edutogether.kr` |
+| 5 | AI Ways Incheon | `https://incheon.edutogether.kr` |
+| 6 | Be a Googler | `https://googler.edutogether.kr` |
+
+**⚠️ 앱 주소는 여섯 곳에 박혀 있다** — `src/data/apps.ts`(실제 사이트),
+`tests/locked-geometry.spec.js`, `tests/portal.spec.js`, `.github/workflows/link-healthcheck.yml`
+(매일 확인), `firebase.json`(주소 리다이렉트 목적지 — 라이브 검사는 `check_redirects`), 이 표.
+하나만 고치면 테스트 · 헬스체크가 옛 주소를 보며 "정상"으로 통과하니 여섯 곳을 함께 고치고,
+새 주소가 200이며 기대 문자열이 본문에 있는지까지 확인한다(`web.app`/`github.io` 전수 검색).
+**바꾸기 전에 해당 앱 세션에게 새 오리진에서 기능이 실제로 되는지 확인받는다** — 200과 본문
+일치는 정적 계층만 본다. 확인이 와도, 검사 초록불은 "함수가 살아있다"이지 "사용자 브라우저가
+닿는다"가 아니다. 순서는 `_docs/RUNBOOK.md` §10, AI Ways 경위는 `.claude/rules/app.md`
+«자주 틀리는 것».
+
+**CLASSCADE 쪽에서 `edutogether.kr`을 다시 claim하지 않도록 주의** — 그러면 이 포털이
+깨진다(경위는 archive).
